@@ -1,7 +1,8 @@
 Welcome to the beagleusb wiki!
 
 ### ## # USB Keyboard/Mouse Driver:
-8 Bits For Mouse/Keyboard Data Representation
+
+# 8 Bits For Mouse/Keyboard Data Representation
 
  --------------------------------------------------------------------------------
 | TYPE | MOUSE_BTN or CTRL_TYPE | MOUSE_X | MOUSE_Y | NIL | META_KEY | NIL | KEY |
