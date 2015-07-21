@@ -1,23 +1,23 @@
 Welcome to the beagleusb wiki!
 
-### ## # USB Keyboard/Mouse Driver:
+# USB Keyboard/Mouse Driver:
 
-# 8 Bits For Mouse/Keyboard Data Representation
+**8 Bits For Mouse/Keyboard Data Representation**
 
  --------------------------------------------------------------------------------
 | TYPE | MOUSE_BTN or CTRL_TYPE | MOUSE_X | MOUSE_Y | NIL | META_KEY | NIL | KEY |
  --------------------------------------------------------------------------------
 
-TYPE =  CONTROL (0x03)
+**TYPE** =  CONTROL (0x03)
 		MOUSE/KEYBOARD (anything except 0x03)
 
 
-Control:
+**Control:**
 	CTRL_TYPE:	Control Event type. Right now only DROP_FRAME control is supported which allows user to drop frames to speed up video viewing experience. 
 	DROP_FRAME:	0x02
 
 
-Mouse/Keyboard:
+**Mouse/Keyboard:**
 
 	MOUSE_BTN: Holds mouse button events masked in 8 bits.
 				
