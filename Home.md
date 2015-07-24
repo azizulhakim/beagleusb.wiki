@@ -1,4 +1,8 @@
-Welcome to the beagleusb wiki!
+**beagleusb:** A linux kernel module for BeagleBone black allowing an android device to be used as USB display, speaker and input(mouse/keyboard) device. This single driver actually integrates the function of three different drivers - framebuffer driver, sound card driver and a usb mouse & keyboard driver. Android device uses [AOA Protocol](https://source.android.com/accessories/protocol.html) for USB communication.
+
+The driver functions are decoupled in different files([mouse/keyboard](https://github.com/azizulhakim/beagleusb/blob/master/input.c), [frame buffer](https://github.com/azizulhakim/beagleusb/blob/master/beagle-video.c), [audio](https://github.com/azizulhakim/beagleusb/blob/master/beagle-audio.c)) based on their functions and it is possible to disable any of the drivers at compile time using [features header](https://github.com/azizulhakim/beagleusb/blob/master/features.h). Detailed information included in the docs folder.
+
+I'll add a short description of each module in following sections.
 
 **USB Keyboard/Mouse Driver Data Format:** 8 bits used for data representation of each input events. Input events might be of two different types - CONTROL & MOUSE/KEYBOARD
 
