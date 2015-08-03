@@ -43,3 +43,7 @@ The input events data format goes below:
 
 
 	KEY:	Keyboard Character
+
+
+### Audio Driver
+The audio driver is developed based on ALSA API. Our driver supports audio stream at a rate of 16KHz. Since bandwidth is an issue for our USB, so I tested with different rate and finally decided to use 16KHz as its gives acceptable sound quality and at the same time reduce pressure on limited bandwidth. 
