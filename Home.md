@@ -57,3 +57,9 @@ ALSA sound buffer is a ring buffer which consists of multiple **period**. All da
 	1 sample = 2 bytes
 
 In our driver we used **MONO** for the sake of bandwidth.
+
+
+### Video Driver
+Our framebuffer driver works at a fixed resolution of **1024x786**. It works on the concept of page fault. Whenever there is a page fault, the driver finds all the dirty pages and transfer them over USB connection.
+
+One problem with **BeagleBone** is limited **RAM** and **CACHE** memory which causes a lot of page fault forcing us to transfer a lot of data over USB connection. The data transfer rate of the BeagleBone is around 3.5Mbps which is good enough. But due to huge amount of data the video is lagged behind in spite of enough bandwidth. An example is, it takes around 25 second to transfer all the data of a 7 second video, so we see the 7 sec video running for 25 second which is not good from users point of view. So we had to compromise the frame rate with bandwidth. We introduced lazy update method. Instead of sending all the new frames, we try to send most recent frames. This way we have the accurate timing of the play time.
