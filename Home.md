@@ -47,3 +47,13 @@ The input events data format goes below:
 
 ### Audio Driver
 The audio driver is developed based on ALSA API. Our driver supports audio stream at a rate of 16KHz. Since bandwidth is an issue for our USB, so I tested with different rate and finally decided to use 16KHz as its gives acceptable sound quality and at the same time reduce pressure on limited bandwidth. 
+
+ALSA sound buffer is a ring buffer which consists of multiple **period**. All data transfer or buffer pointer update is done at the unit of **period**.
+
+	1 period = 8 frames
+	1 frames = 2 samples (STEREO)
+			1 sample (MONO)
+
+	1 sample = 2 bytes
+
+In our driver we used **MONO** for the sake of bandwidth.
